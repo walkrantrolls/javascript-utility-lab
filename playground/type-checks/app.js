@@ -1,4 +1,7 @@
-import { isBoolean, isNumber, isNull, isString, isSymbol, isUndefined } from '../../src/types/typeChecks/typeChecks.js';
+import {
+  isArray, isBoolean, isFunction, isNull, isNumber, isObject, isPlainObject,
+  isString, isSymbol, isUndefined,
+} from '../../src/types/typeChecks/typeChecks.js';
 
 const values = {
   true: true,
@@ -12,9 +15,15 @@ const values = {
   bigint: 42n,
   array: [1, 2],
   object: { name: 'Ada' },
+  nullPrototype: Object.create(null),
+  function: function example() {},
+  date: new Date('2025-01-01T00:00:00Z'),
   boxed: new String('hello'),
 };
-const checks = { isBoolean, isNumber, isNull, isString, isSymbol, isUndefined };
+const checks = {
+  isBoolean, isNumber, isNull, isString, isSymbol, isUndefined,
+  isArray, isFunction, isObject, isPlainObject,
+};
 const picker = document.querySelector('#value-picker');
 const custom = document.querySelector('#custom-value');
 const customWrap = document.querySelector('#custom-wrap');
@@ -24,7 +33,11 @@ function displayValue(value) {
   if (typeof value === 'string') return JSON.stringify(value);
   if (typeof value === 'bigint') return `${value}n`;
   if (value instanceof String) return `new String(${JSON.stringify(String(value))})`;
-  if (typeof value === 'object' && value !== null) return JSON.stringify(value);
+  if (value instanceof Date) return `new Date('${value.toISOString()}')`;
+  if (typeof value === 'object' && value !== null) {
+    if (Object.getPrototypeOf(value) === null) return 'Object.create(null)';
+    return JSON.stringify(value);
+  }
   return String(value);
 }
 

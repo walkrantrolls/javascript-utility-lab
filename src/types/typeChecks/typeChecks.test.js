@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isBoolean, isNumber, isNull, isString, isSymbol, isUndefined } from './typeChecks.js';
+import {
+  isArray, isBoolean, isFunction, isNull, isNumber, isObject, isPlainObject,
+  isString, isSymbol, isUndefined,
+} from './typeChecks.js';
 
 const cases = [
   ['isBoolean', isBoolean, [true, false], [0, 'true', null, undefined, new Boolean(false)]],
@@ -17,3 +20,33 @@ for (const [name, check, accepted, rejected] of cases) {
     for (const value of rejected) assert.equal(check(value), false);
   });
 }
+
+test('isArray recognizes arrays only', () => {
+  for (const value of [[], [1, 2], new Array(3)]) assert.equal(isArray(value), true);
+  for (const value of [null, undefined, {}, '[]', () => {}]) assert.equal(isArray(value), false);
+});
+
+test('isFunction recognizes functions including classes', () => {
+  for (const value of [() => {}, function example() {}, class Example {}]) {
+    assert.equal(isFunction(value), true);
+  }
+  for (const value of [null, undefined, {}, [], 'function']) assert.equal(isFunction(value), false);
+});
+
+test('isObject includes functions and arrays but excludes null and primitives', () => {
+  for (const value of [{}, [], () => {}, new Date(0), Object.create(null), new Number(1)]) {
+    assert.equal(isObject(value), true);
+  }
+  for (const value of [null, undefined, false, 0, NaN, '', 1n, Symbol()]) {
+    assert.equal(isObject(value), false);
+  }
+});
+
+test('isPlainObject checks the immediate prototype', () => {
+  for (const value of [{}, { name: 'Ada' }, Object.create(null), Object.create(Object.prototype)]) {
+    assert.equal(isPlainObject(value), true);
+  }
+  for (const value of [null, undefined, [], () => {}, new Date(0), /x/, new Number(1), Object.create({})]) {
+    assert.equal(isPlainObject(value), false);
+  }
+});

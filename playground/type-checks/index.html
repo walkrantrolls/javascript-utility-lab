@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore JavaScript primitive type checks with live results.">
+  <meta name="description" content="Explore JavaScript type checks with live results.">
   <title>Type checks — Utility Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +29,9 @@
   <main class="main-content type-lab">
     <header class="topbar"><div class="breadcrumb"><a href="../index.html">Playground</a> <span>/</span> <b>Type checks</b></div><a href="../../docs/types/type-checks.md">View guide ↗</a></header>
     <section class="type-hero">
-      <div class="eyebrow">TYPE UTILITIES · PRIMITIVES</div>
+      <div class="eyebrow">TYPE UTILITIES · VALUES</div>
       <h1>Inspect a value's type.</h1>
-      <p>Choose a JavaScript value and see which primitive checks return true. Try NaN, null, and boxed values to explore the edge cases.</p>
+      <p>Choose a JavaScript value and see which checks return true. Try arrays, functions, null prototypes, and boxed values to explore the edge cases.</p>
     </section>
     <section class="type-panel">
       <h2>Choose a value</h2>
@@ -48,6 +48,9 @@
         <option value="bigint">42n</option>
         <option value="array">[1, 2]</option>
         <option value="object">{ name: "Ada" }</option>
+        <option value="nullPrototype">Object.create(null)</option>
+        <option value="function">function example() {}</option>
+        <option value="date">new Date("2025-01-01")</option>
         <option value="boxed">new String("hello")</option>
         <option value="custom">Custom string</option>
       </select>
@@ -60,7 +63,7 @@
     </section>
     <section class="type-panel">
       <h2>How it works</h2>
-      <p>Boolean, number, string, and symbol checks use <code>typeof</code>. Null and undefined use strict equality. A boxed primitive is an object, and <code>NaN</code> is a number.</p>
+      <p>Primitive checks use <code>typeof</code> or strict equality. Arrays use <code>Array.isArray</code>. Functions and arrays also pass <code>isObject</code>. The plain object check inspects the immediate prototype.</p>
     </section>
   </main>
   <script type="module" src="./app.js"></script>

@@ -26,7 +26,7 @@ Then open [http://localhost:4173](http://localhost:4173). No install step is nee
 | `promiseAll` | Wait for a set of dashboard requests together | [Source](src/promises/promiseAll/promiseAll.js), [guide](docs/promise-all.md) |
 | `promiseRace` | Use the first completed request | [Source](src/promises/promiseRace/promiseRace.js), [guide](docs/promise-race.md) |
 | `unique` | Remove duplicate category tags | [Source](src/array/unique/unique.js), [guide](docs/array/unique.md) |
-| `typeChecks` | Inspect primitive values such as NaN and null | [Source](src/types/typeChecks/typeChecks.js), [guide](docs/types/type-checks.md) |
+| `typeChecks` | Inspect primitive values, arrays, functions, and objects | [Source](src/types/typeChecks/typeChecks.js), [guide](docs/types/type-checks.md) |
 | `deepClone` | Edit a copy of nested settings | [Source](src/objects/deepClone/deepClone.js), [guide](docs/deep-clone.md) |
 
 ## Test
