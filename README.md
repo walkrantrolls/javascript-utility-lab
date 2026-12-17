@@ -26,6 +26,7 @@ Then open [http://localhost:4173](http://localhost:4173). No install step is nee
 | `promiseAll` | Wait for a set of dashboard requests together | [Source](src/promises/promiseAll/promiseAll.js), [guide](docs/promise-all.md) |
 | `promiseRace` | Use the first completed request | [Source](src/promises/promiseRace/promiseRace.js), [guide](docs/promise-race.md) |
 | `unique` | Remove duplicate category tags | [Source](src/array/unique/unique.js), [guide](docs/array/unique.md) |
+| `typeChecks` | Inspect primitive values such as NaN and null | [Source](src/types/typeChecks/typeChecks.js), [guide](docs/types/type-checks.md) |
 | `deepClone` | Edit a copy of nested settings | [Source](src/objects/deepClone/deepClone.js), [guide](docs/deep-clone.md) |
 
 ## Test
@@ -47,8 +48,9 @@ src/array/<name>/        Array utility implementation and co-located test
 docs/array/             Array utility engineering guides
 docs/functions/        Function utility engineering guides
 src/promises/<name>/   Promise implementation and matching unit test
+src/types/<name>/      Type checks and matching unit test
 src/objects/<name>/    Object implementation and matching unit test
-playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, and flatten
+playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, and type checks
 docs/                Mirrored guides for convenient documentation browsing
 .github/workflows/   CI runs the unit suite on Node 20
 ```
