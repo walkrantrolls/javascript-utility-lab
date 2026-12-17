@@ -41,4 +41,10 @@ export default [
       'no-constant-condition': 'error',
     },
   },
+  {
+    files: ['src/types/typeChecks/typeChecks.js'],
+    rules: {
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
+    },
+  },
 ];
