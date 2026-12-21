@@ -1,25 +1,28 @@
-/** Promise.all implementation preserving input order and rejecting on first failure. */
-export function promiseAll(iterable) {
+/**
+ * @param {Array} iterable
+ * @return {Promise<Array>}
+ */
+export default function promiseAll(iterable) {
   return new Promise((resolve, reject) => {
-    let items;
-    try {
-      items = Array.from(iterable);
-    } catch (error) {
-      reject(error);
-      return;
+    iterable = Array.from(iterable);
+    const results = [];
+    let completed = 0;
+
+    if(iterable.length=== 0) {
+      return resolve([]);
     }
-    if (items.length === 0) {
-      resolve([]);
-      return;
-    }
-    const results = new Array(items.length);
-    let remaining = items.length;
-    items.forEach((item, index) => {
-      Promise.resolve(item).then((value) => {
+
+    iterable.forEach((promise, index) => {
+      Promise.resolve(promise).then(value => {
         results[index] = value;
-        remaining -= 1;
-        if (remaining === 0) resolve(results);
-      }, reject);
-    });
+        completed++;
+
+        if(completed===iterable.length){
+          resolve(results);
+        }
+      }).catch(reject)
+    })
   });
 }
+
+export { promiseAll };
