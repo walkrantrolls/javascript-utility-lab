@@ -50,7 +50,7 @@ docs/functions/        Function utility engineering guides
 src/promises/<name>/   Promise implementation and matching unit test
 src/types/<name>/      Type checks and matching unit test
 src/objects/<name>/    Object implementation and matching unit test
-playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, and type checks
+playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, and promiseAll
 docs/                Mirrored guides for convenient documentation browsing
 .github/workflows/   CI runs the unit suite on Node 20
 ```

@@ -1,0 +1,27 @@
+.promise-lab { max-width: 1050px; padding-bottom: 32px; }
+.promise-lab a { color: #6548d0; text-decoration: none; }
+.promise-hero { margin: 24px 0 16px; padding: 30px 34px; border-radius: 18px; background: linear-gradient(120deg, #22213b, #35305a); color: white; }
+.promise-hero .eyebrow { color: #c8baf6; }
+.promise-hero h1 { color: white; margin: 12px 0 8px; font-size: clamp(28px, 4vw, 40px); }
+.promise-hero p { color: #d1cde0; line-height: 1.65; margin: 0; max-width: 650px; }
+.promise-panel { margin: 14px 0; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.promise-panel h2 { margin: 0 0 8px; font: 700 18px var(--display); }
+.promise-panel h3 { margin: 16px 0 8px; font: 700 14px var(--display); }
+.promise-panel p { color: var(--sub); line-height: 1.65; }
+.promise-panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.promise-panel label { display: grid; gap: 6px; color: var(--sub); font-size: 12px; }
+.promise-panel select, .promise-panel input { padding: 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: white; font: inherit; }
+.promise-panel select { width: min(100%, 320px); margin: 6px 0 12px; }
+.delay-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.delay-controls[hidden] { display: none; }
+.promise-panel button { padding: 10px 16px; border: 0; border-radius: 8px; background: #7557df; color: white; font: 700 12px var(--sans); cursor: pointer; }
+.promise-panel fieldset:disabled button { opacity: .6; cursor: wait; }
+.request-list, .timeline { display: grid; gap: 7px; padding: 0; margin: 12px 0 0; list-style: none; }
+.request-list li { display: flex; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 8px; background: #f7f7fb; }
+.request-list b { color: #6551b6; font: 500 11px var(--mono); }
+.request-list b[data-state="fulfilled"] { color: #18764c; }
+.request-list b[data-state="rejected"] { color: #ad403b; }
+.result-output { padding: 14px; border-radius: 9px; background: #22213b; color: #e1def1; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 var(--mono); }
+.timeline li { color: var(--sub); font: 11px/1.5 var(--mono); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 640px) { .promise-hero, .promise-panel { padding: 16px; } .delay-controls { grid-template-columns: 1fr; } }
