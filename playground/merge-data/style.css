@@ -1,0 +1,18 @@
+.merge-lab { max-width: 1180px; }
+.merge-hero { padding: 36px 0 20px; }
+.merge-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin: 12px 0; }
+.merge-hero p, .merge-panel p, .merge-panel li { line-height: 1.6; }
+.merge-panel { border: 1px solid #e0e3ec; border-radius: 16px; background: #fff; padding: 22px; margin-bottom: 18px; }
+.merge-panel h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.merge-panel label { display: block; font-weight: 600; margin: 14px 0 8px; }
+.merge-panel textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #cbd1df; border-radius: 10px; font: 14px/1.5 monospace; resize: vertical; }
+.merge-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.merge-actions button { border: 1px solid #cbd1df; border-radius: 8px; background: #fff; color: #263147; padding: 9px 14px; cursor: pointer; font: inherit; }
+.merge-actions button[type="submit"] { background: #5746cf; color: white; border-color: #5746cf; }
+.merge-actions button:focus-visible, .merge-panel textarea:focus-visible { outline: 3px solid #7968ee; outline-offset: 2px; }
+.merge-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.session-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.session-list li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: #f4f3ff; overflow-wrap: anywhere; }
+.session-list span { font-size: .9rem; color: #525a70; }
+#status { min-height: 1.5em; }
+@media (max-width: 760px) { .merge-views { grid-template-columns: 1fr; gap: 0; } }
