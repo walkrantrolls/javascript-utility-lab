@@ -16,3 +16,21 @@
 .event-log li { padding: 9px; border-radius: 8px; background: #f4f3ff; overflow-wrap: anywhere; }
 #status { min-height: 1.5em; }
 @media (max-width: 760px) { .emitter-views { grid-template-columns: 1fr; gap: 0; } }
+
+.beginner-section { margin-bottom: 28px; }
+.beginner-section > p, .beginner-card p { line-height: 1.6; }
+.beginner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.beginner-card { background: #fff; border: 1px solid #e0e3ec; border-radius: 16px; padding: 22px; min-width: 0; }
+.beginner-card h3 { margin: 8px 0; font-size: 1.3rem; }
+.beginner-number { color: #5746cf; font-size: .75rem; font-weight: 700; letter-spacing: .06em; }
+.beginner-count { background: #f4f3ff; border-radius: 10px; padding: 12px; font-weight: 700; }
+.beginner-toggle { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.beginner-toggle input { accent-color: #5746cf; }
+.beginner-card button { border: 1px solid #cbd1df; background: #fff; color: #263147; padding: 9px 14px; border-radius: 8px; font: inherit; cursor: pointer; }
+.beginner-card button[data-emit] { background: #5746cf; color: #fff; border-color: #5746cf; }
+.beginner-card :focus-visible { outline: 3px solid #7968ee; outline-offset: 2px; }
+.beginner-card details { margin-top: 14px; }
+.beginner-card summary { cursor: pointer; font-weight: 600; }
+.beginner-card pre { overflow: auto; padding: 12px; border-radius: 8px; background: #f4f3ff; font-size: 13px; }
+.beginner-card .event-log:empty { display: none; }
+@media (max-width: 760px) { .beginner-grid { grid-template-columns: 1fr; } }

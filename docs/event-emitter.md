@@ -56,7 +56,7 @@ The [tests](../src/events/eventEmitter/eventEmitter.test.js) cover order, argume
 
 ## 7. Real-world demonstration
 
-The [upload playground](../playground/event-emitter/index.html) lets you emit progress, register another logger, and remove its latest registration. Switch between two emitters to observe isolation. Run the [example](../examples/events/eventEmitter/upload-progress.js) with Node.
+The [playground](../playground/event-emitter/index.html) starts with a doorbell and a shopping cart. Ring the bell to update the display and send a phone notification. Add an apple to update the cart and create a receipt entry. Turn off the second listener in either example and repeat the action to see only the first listener run. Each example includes a code snippet. The upload demo also lets you register duplicate loggers and switch between independent emitters. Run the [example](../examples/events/eventEmitter/upload-progress.js) with Node.
 
 ## 8. Complexity analysis
 
