@@ -15,3 +15,12 @@
 .clone-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 10px; background: #f4f3ff; padding: 14px; font: 14px/1.5 monospace; }
 #status { min-height: 1.5em; }
 @media (max-width: 760px) { .clone-views { grid-template-columns: 1fr; gap: 0; } }
+
+.walkthrough-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.walkthrough-progress label { margin: 0; }
+.walkthrough-progress progress { flex: 1; min-width: 120px; accent-color: #5746cf; }
+.walkthrough-detail { padding: 14px; border-left: 4px solid #5746cf; background: #f4f3ff; border-radius: 8px; }
+.walkthrough-detail p { margin: 6px 0; }
+.walkthrough h3 { margin: 18px 0 8px; }
+.walkthrough button:disabled { cursor: not-allowed; }
+.walkthrough #next-step { background: #5746cf; color: white; border-color: #5746cf; }
