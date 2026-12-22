@@ -25,6 +25,7 @@ Then open [http://localhost:4173](http://localhost:4173). No install step is nee
 | `myReduce` | Calculate a shopping cart total | [Source](src/array/myReduce/myReduce.js), [guide](docs/array/reduce.md) |
 | `promiseAll` | Wait for a set of dashboard requests together | [Source](src/promises/promiseAll/promiseAll.js), [guide](docs/promise-all.md) |
 | `promiseRace` | Use the first completed request | [Source](src/promises/promiseRace/promiseRace.js), [guide](docs/promise-race.md) |
+| `mergeData` | Merge gym sessions by user | [Source](src/array/mergeData/mergeData.js), [guide](docs/array/merge-data.md) |
 | `unique` | Remove duplicate category tags | [Source](src/array/unique/unique.js), [guide](docs/array/unique.md) |
 | `typeChecks` | Inspect primitive values, arrays, functions, and objects | [Source](src/types/typeChecks/typeChecks.js), [guide](docs/types/type-checks.md) |
 | `deepClone` | Edit a copy of nested settings | [Source](src/objects/deepClone/deepClone.js), [guide](docs/deep-clone.md) |
@@ -50,7 +51,7 @@ docs/functions/        Function utility engineering guides
 src/promises/<name>/   Promise implementation and matching unit test
 src/types/<name>/      Type checks and matching unit test
 src/objects/<name>/    Object implementation and matching unit test
-playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, and promiseAll
+playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, promiseAll, and mergeData
 docs/                Mirrored guides for convenient documentation browsing
 .github/workflows/   CI runs the unit suite on Node 20
 ```
@@ -65,6 +66,7 @@ docs/                Mirrored guides for convenient documentation browsing
 - `Array.prototype.myReduce` follows the native reducer behavior for initial values, callback arguments, and sparse arrays.
 - `promiseAll` accepts any iterable, preserves input order, resolves empty iterables, and rejects on the first rejection.
 - `promiseRace` settles with the first result and leaves an empty iterable pending.
+- `mergeData` groups sessions in first-seen user order and sorts unique equipment.
 - `unique` keeps first-seen order using Set equality.
 - `deepClone` preserves cycles for supported plain and built-in data structures.
 - The playground uses local in-memory sample data and simulated request latency; it makes no network requests.
