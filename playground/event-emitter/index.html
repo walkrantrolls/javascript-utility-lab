@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore independent event subscriptions with upload progress.">
+  <meta name="description" content="Explore events through a doorbell, shopping cart and upload progress.">
   <title>EventEmitter — Utility Lab</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./style.css">
@@ -31,11 +31,77 @@
     <header class="topbar"><div class="breadcrumb"><a href="../index.html">Playground</a> <span>/</span> <b>EventEmitter</b></div><a href="../../docs/event-emitter.md">View guide ↗</a></header>
     <section class="emitter-hero">
       <div class="eyebrow">EVENT UTILITIES · SUBSCRIPTIONS</div>
-      <h1>Follow an upload event.</h1>
-      <p>Publish progress to a bar and a logger. Switch uploads to see how each emitter keeps its own listeners.</p>
+      <h1>Events in everyday apps.</h1>
+      <p>Start with a doorbell or shopping cart. Each event can notify multiple listeners independently.</p>
+    </section>
+    <section class="beginner-section" aria-labelledby="beginner-heading">
+      <h2 id="beginner-heading">Start with these examples</h2>
+      <p><b>on</b> subscribes a listener, <b>emit</b> sends an event, and <b>off</b> removes a listener. Try turning the second listener off, then send another event.</p>
+      <div class="beginner-grid">
+      <article class="beginner-card" data-example="doorbell" data-event="ring">
+        <div class="beginner-number">EXAMPLE 01 · ring</div>
+        <h3>Doorbell</h3>
+        <p>A visitor rings the bell. The house displays a ring count and optionally sends a phone notification.</p>
+        <div class="beginner-count" data-count>Rings: 0</div>
+        <label class="beginner-toggle"><input type="checkbox" data-subscribe checked> Send phone notifications</label>
+        <div class="emitter-actions">
+          <button type="button" data-emit>Ring doorbell</button>
+          <button type="button" data-reset>Reset</button>
+        </div>
+        <p data-state role="status">Both listeners are subscribed.</p>
+        <ol class="event-log" data-log aria-label="Doorbell event log" aria-live="polite"></ol>
+        <details><summary>See the code</summary><pre>const bell = new EventEmitter();
+
+function showRing(visitor) {
+  console.log('Doorbell rang for ' + visitor);
+}
+function sendNotification(visitor) {
+  console.log('Phone notified about ' + visitor);
+}
+
+bell.on('ring', showRing);
+bell.on('ring', sendNotification);
+
+bell.emit('ring', 'Visitor');
+// showRing('Visitor')
+// sendNotification('Visitor')
+
+bell.off('ring', sendNotification);</pre></details>
+      </article>
+      <article class="beginner-card" data-example="cart" data-event="itemAdded">
+        <div class="beginner-number">EXAMPLE 02 · itemAdded</div>
+        <h3>Shopping cart</h3>
+        <p>Adding an apple updates the cart and optionally creates a receipt entry.</p>
+        <div class="beginner-count" data-count>Items in cart: 0</div>
+        <label class="beginner-toggle"><input type="checkbox" data-subscribe checked> Create receipt entries</label>
+        <div class="emitter-actions">
+          <button type="button" data-emit>Add an apple</button>
+          <button type="button" data-reset>Reset</button>
+        </div>
+        <p data-state role="status">Both listeners are subscribed.</p>
+        <ol class="event-log" data-log aria-label="Shopping cart event log" aria-live="polite"></ol>
+        <details><summary>See the code</summary><pre>const cart = new EventEmitter();
+
+function updateCart(item) {
+  console.log(item + ' added to cart');
+}
+function createReceipt(item) {
+  console.log('Receipt created for ' + item);
+}
+
+cart.on('itemAdded', updateCart);
+cart.on('itemAdded', createReceipt);
+
+cart.emit('itemAdded', 'Apple');
+// updateCart('Apple')
+// createReceipt('Apple')
+
+cart.off('itemAdded', createReceipt);</pre></details>
+      </article>
+      </div>
     </section>
     <section class="emitter-panel">
-      <h2>Upload controls</h2>
+      <h2>03 · Upload controls</h2>
       <label for="upload">Emitter instance</label>
       <select id="upload"><option value="A">Upload A</option><option value="B">Upload B</option></select>
       <div class="emitter-actions">
@@ -67,5 +133,6 @@
     <footer class="footer">Utility Lab · EventEmitter · Runs in your browser</footer>
   </main>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./beginner-examples.js"></script>
 </body>
 </html>
