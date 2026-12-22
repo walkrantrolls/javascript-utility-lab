@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare a saved profile with an independently editable deep clone.">
+  <title>deepClone — Utility Lab</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-mark">u.</span><span>utility<span class="brand-light">lab</span></span></a>
+    <div class="side-label">UTILITY DEMOS</div>
+    <nav class="nav-list" aria-label="Utility demos">
+      <a class="nav-item" href="../index.html"><span class="nav-icon">⌂</span>Overview</a>
+      <a class="nav-item" href="../debounce/index.html"><span class="nav-icon">◷</span>Debounce</a>
+      <a class="nav-item" href="../throttle/index.html"><span class="nav-icon">◉</span>Throttle</a>
+      <a class="nav-item" href="../reduce/index.html"><span class="nav-icon">Σ</span>myReduce</a>
+      <a class="nav-item" href="../classnames/index.html"><span class="nav-icon">{ }</span>classNames</a>
+      <a class="nav-item" href="../flatten/index.html"><span class="nav-icon">↘</span>flatten</a>
+      <a class="nav-item" href="../type-checks/index.html"><span class="nav-icon">◇</span>Type checks</a>
+      <a class="nav-item" href="../promise-all/index.html"><span class="nav-icon">⇉</span>promiseAll</a>
+      <a class="nav-item" href="../merge-data/index.html"><span class="nav-icon">⊕</span>mergeData</a>
+      <a class="nav-item active" href="../deep-clone/index.html" aria-current="page"><span class="nav-icon">▣</span>deepClone</a>
+    </nav>
+    <div class="sidebar-bottom"><a class="github-link" href="../../README.md">⌘ &nbsp; Documentation <span>↗</span></a></div>
+  </aside>
+  <main class="main-content clone-lab">
+    <header class="topbar"><div class="breadcrumb"><a href="../index.html">Playground</a> <span>/</span> <b>deepClone</b></div><a href="../../docs/deep-clone.md">View guide ↗</a></header>
+    <section class="clone-hero">
+      <div class="eyebrow">OBJECT UTILITIES · INDEPENDENT DRAFTS</div>
+      <h1>Edit a copy safely.</h1>
+      <p>Clone a saved profile, then change a nested setting in the draft. Watch the original stay unchanged.</p>
+    </section>
+    <section class="clone-panel">
+      <h2>Saved data</h2>
+      <form id="clone-form">
+        <label for="source">Source value (JSON)</label>
+        <textarea id="source" rows="9" spellcheck="false" required></textarea>
+        <div class="clone-actions">
+          <button type="submit">Create clone</button>
+          <button type="button" id="reset">Reset example</button>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+    <div class="clone-views">
+      <section class="clone-panel"><h2>Original</h2><pre id="original">Create a clone to begin.</pre></section>
+      <section class="clone-panel">
+        <h2>Cloned draft</h2>
+        <pre id="draft">Create a clone to begin.</pre>
+        <button type="button" id="mutate" disabled>Toggle draft email setting</button>
+      </section>
+    </div>
+    <section class="clone-panel">
+      <h2>What to notice</h2>
+      <p>Arrays and objects are copied recursively. Toggle the nested email setting in the draft and compare both panels. The saved object retains its original value.</p>
+      <p>The toggle is available for values with a boolean <code>settings.notifications.email</code> field. You can also clone any supported JSON value.</p>
+    </section>
+    <footer class="footer">Utility Lab · deepClone · Runs in your browser</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

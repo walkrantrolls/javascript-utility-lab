@@ -1,0 +1,17 @@
+.clone-lab { max-width: 1180px; }
+.clone-hero { padding: 36px 0 20px; }
+.clone-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin: 12px 0; }
+.clone-panel { border: 1px solid #e0e3ec; border-radius: 16px; background: #fff; padding: 22px; margin-bottom: 18px; }
+.clone-panel h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.clone-panel p { line-height: 1.6; }
+.clone-panel label { display: block; margin: 12px 0 8px; font-weight: 600; }
+.clone-panel textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #cbd1df; border-radius: 10px; font: 14px/1.5 monospace; resize: vertical; }
+.clone-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.clone-panel button { border: 1px solid #cbd1df; border-radius: 8px; background: #fff; color: #263147; padding: 9px 14px; cursor: pointer; font: inherit; }
+.clone-actions button[type="submit"] { background: #5746cf; color: white; border-color: #5746cf; }
+.clone-panel button:disabled { opacity: .55; cursor: not-allowed; }
+.clone-panel button:focus-visible, .clone-panel textarea:focus-visible { outline: 3px solid #7968ee; outline-offset: 2px; }
+.clone-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.clone-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 10px; background: #f4f3ff; padding: 14px; font: 14px/1.5 monospace; }
+#status { min-height: 1.5em; }
+@media (max-width: 760px) { .clone-views { grid-template-columns: 1fr; gap: 0; } }
