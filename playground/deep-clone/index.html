@@ -53,6 +53,25 @@
         <button type="button" id="mutate" disabled>Toggle draft email setting</button>
       </section>
     </div>
+    <section class="clone-panel walkthrough" aria-labelledby="walkthrough-heading">
+      <h2 id="walkthrough-heading">Step through the recursion</h2>
+      <p>Follow the value from the last created clone. Each step shows the current path and the partially built copy.</p>
+      <div class="walkthrough-progress">
+        <label for="step-progress" id="step-count">Step 0</label>
+        <progress id="step-progress" value="0" max="1"></progress>
+      </div>
+      <div class="walkthrough-detail" aria-live="polite" aria-atomic="true">
+        <strong id="step-title">Ready to begin</strong>
+        <p id="step-description">Select Next Step to visit the root value.</p>
+        <p>Current path <code id="step-path">—</code></p>
+      </div>
+      <h3>Copy so far</h3>
+      <pre id="step-output">No value copied yet.</pre>
+      <div class="clone-actions">
+        <button type="button" id="next-step">Next Step</button>
+        <button type="button" id="restart-steps">Restart walkthrough</button>
+      </div>
+    </section>
     <section class="clone-panel">
       <h2>What to notice</h2>
       <p>Arrays and objects are copied recursively. Toggle the nested email setting in the draft and compare both panels. The saved object retains its original value.</p>

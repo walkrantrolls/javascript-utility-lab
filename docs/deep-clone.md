@@ -35,7 +35,7 @@ The [co-located tests](../src/objects/deepClone/deepClone.test.js) cover primiti
 
 ## 7. Real-world demonstration
 
-The [draft editor playground](../playground/deep-clone/index.html) clones a saved profile and lets you toggle a nested draft setting. The original remains visible for comparison. A [runnable example](../examples/objects/deepClone/editor-draft.js) demonstrates the same pattern.
+The [draft editor playground](../playground/deep-clone/index.html) clones a saved profile and lets you toggle a nested draft setting. The original remains visible for comparison. Select **Next Step** to inspect each recursive visit and the partially built copy. Restart to replay the trace. The walkthrough supports up to 100 values and 20 nesting levels and excludes `__proto__` keys. A [runnable example](../examples/objects/deepClone/editor-draft.js) demonstrates the same pattern.
 
 ## 8. Complexity analysis
 
