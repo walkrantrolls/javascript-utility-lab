@@ -28,6 +28,7 @@ Then open [http://localhost:4173](http://localhost:4173). No install step is nee
 | `mergeData` | Merge gym sessions by user | [Source](src/array/mergeData/mergeData.js), [guide](docs/array/merge-data.md) |
 | `unique` | Remove duplicate category tags | [Source](src/array/unique/unique.js), [guide](docs/array/unique.md) |
 | `typeChecks` | Inspect primitive values, arrays, functions, and objects | [Source](src/types/typeChecks/typeChecks.js), [guide](docs/types/type-checks.md) |
+| `EventEmitter` | Publish upload progress to listeners | [Source](src/events/eventEmitter/eventEmitter.js), [guide](docs/event-emitter.md) |
 | `deepClone` | Edit a copy of nested settings | [Source](src/objects/deepClone/deepClone.js), [guide](docs/deep-clone.md) |
 
 ## Test
@@ -51,7 +52,7 @@ docs/functions/        Function utility engineering guides
 src/promises/<name>/   Promise implementation and matching unit test
 src/types/<name>/      Type checks and matching unit test
 src/objects/<name>/    Object implementation and matching unit test
-playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, promiseAll, mergeData, and deepClone
+playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, promiseAll, mergeData, deepClone, and EventEmitter
 docs/                Mirrored guides for convenient documentation browsing
 .github/workflows/   CI runs the unit suite on Node 20
 ```
@@ -68,6 +69,7 @@ docs/                Mirrored guides for convenient documentation browsing
 - `promiseRace` settles with the first result and leaves an empty iterable pending.
 - `mergeData` groups sessions in first-seen user order and sorts unique equipment.
 - `unique` keeps first-seen order using Set equality.
+- `EventEmitter` stores ordered listeners per instance and removes the last matching registration.
 - `deepClone` recursively copies JSON-serializable arrays and plain objects. Cycles and special objects are outside its scope.
 - The playground uses local in-memory sample data and simulated request latency; it makes no network requests.
 
