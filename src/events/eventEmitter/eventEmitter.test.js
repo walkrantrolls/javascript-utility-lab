@@ -63,7 +63,7 @@ test('off removes one matching registration', () => {
   assert.equal(calls, 1);
 });
 
-test('emit returns false when no listeners are registered', { todo: 'Supplied emit returns true for an unknown event' }, () => {
+test('emit returns false when no listeners are registered', () => {
   assert.equal(new EventEmitter().emit('missing'), false);
 });
 

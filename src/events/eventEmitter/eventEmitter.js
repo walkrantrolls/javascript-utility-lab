@@ -58,8 +58,10 @@ export default class EventEmitter {
       for (let listener of listeners) {
         listener.apply(this, args);
       }
+
+      return true;
     }
 
-    return true;
+    return false;
   }
 }

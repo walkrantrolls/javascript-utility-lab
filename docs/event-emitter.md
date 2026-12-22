@@ -31,7 +31,7 @@ EventEmitter instance
 - **Dispatch** — `emit(name, ...args)` reads the array and invokes each listener with `listener.apply(this, args)`. The emitter is the callback's `this` value. Callbacks run synchronously.
 - **Removal** — `off(name, listener)` uses `lastIndexOf` to find the most recent matching registration by function identity. It removes one entry with `splice` and deletes the Map key when the array becomes empty. It returns the emitter.
 
-The current `emit` implementation returns `true` for an unknown event even though no listener ran. The API's expected `false` result remains a TODO test.
+`emit` returns `true` when it invokes listeners and `false` when the event has no listeners.
 
 ## 4. Step-by-step execution
 
@@ -48,11 +48,11 @@ The current `emit` implementation returns `true` for an unknown event even thoug
 - Separate emitters never share their Maps.
 - Listener exceptions propagate to the caller and stop the current dispatch.
 - Dispatch iterates the live array. Adding or removing listeners during a callback can affect the current iteration.
-- The current implementation returns `true` for an unknown event.
+- An unknown event returns `false` without invoking any callbacks.
 
 ## 6. Unit tests
 
-The [tests](../src/events/eventEmitter/eventEmitter.test.js) cover order, arguments, duplicates, context, chaining, isolation, errors, and removal. One TODO test records the unknown-event return-value requirement. Run `npm test`.
+The [tests](../src/events/eventEmitter/eventEmitter.test.js) cover order, arguments, duplicates, context, chaining, isolation, errors, and removal. The suite also checks the return value for unknown events. Run `npm test`.
 
 ## 7. Real-world demonstration
 
