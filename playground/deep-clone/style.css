@@ -1,6 +1,6 @@
 .clone-lab { max-width: 1180px; }
-.clone-hero { padding: 36px 0 20px; }
-.clone-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin: 12px 0; }
+.clone-hero { margin: 24px 0 16px; padding: 30px 34px; border-radius: 18px; background: linear-gradient(120deg, #22213b, #35305a); color: white; }
+.clone-hero h1 { color: white; margin: 12px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
 .clone-panel { border: 1px solid #e0e3ec; border-radius: 16px; background: #fff; padding: 22px; margin-bottom: 18px; }
 .clone-panel h2 { margin: 0 0 12px; font-size: 1.25rem; }
 .clone-panel p { line-height: 1.6; }
@@ -24,3 +24,7 @@
 .walkthrough h3 { margin: 18px 0 8px; }
 .walkthrough button:disabled { cursor: not-allowed; }
 .walkthrough #next-step { background: #5746cf; color: white; border-color: #5746cf; }
+
+.clone-hero .eyebrow { color: #c8baf6; }
+.clone-hero p { color: #d1cde0; line-height: 1.65; margin: 0; max-width: 650px; }
+@media (max-width: 640px) { .clone-hero { padding: 16px; } }
