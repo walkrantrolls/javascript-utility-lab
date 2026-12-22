@@ -51,7 +51,7 @@ docs/functions/        Function utility engineering guides
 src/promises/<name>/   Promise implementation and matching unit test
 src/types/<name>/      Type checks and matching unit test
 src/objects/<name>/    Object implementation and matching unit test
-playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, promiseAll, and mergeData
+playground/          Browser-native interactive demos for debounce, throttle, myReduce, classNames, flatten, type checks, promiseAll, mergeData, and deepClone
 docs/                Mirrored guides for convenient documentation browsing
 .github/workflows/   CI runs the unit suite on Node 20
 ```
@@ -68,7 +68,7 @@ docs/                Mirrored guides for convenient documentation browsing
 - `promiseRace` settles with the first result and leaves an empty iterable pending.
 - `mergeData` groups sessions in first-seen user order and sorts unique equipment.
 - `unique` keeps first-seen order using Set equality.
-- `deepClone` preserves cycles for supported plain and built-in data structures.
+- `deepClone` recursively copies JSON-serializable arrays and plain objects. Cycles and special objects are outside its scope.
 - The playground uses local in-memory sample data and simulated request latency; it makes no network requests.
 
 ## Known scope limits
