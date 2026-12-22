@@ -69,7 +69,7 @@ docs/                Mirrored guides for convenient documentation browsing
 - `promiseRace` settles with the first result and leaves an empty iterable pending.
 - `mergeData` groups sessions in first-seen user order and sorts unique equipment.
 - `unique` keeps first-seen order using Set equality.
-- `EventEmitter` preserves the supplied implementation; `off()` and unknown-event return values have known issues documented in the guide.
+- `EventEmitter` stores ordered listeners per instance and removes the last matching registration. Unknown-event return values have a known issue documented in the guide.
 - `deepClone` recursively copies JSON-serializable arrays and plain objects. Cycles and special objects are outside its scope.
 - The playground uses local in-memory sample data and simulated request latency; it makes no network requests.
 

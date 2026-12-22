@@ -53,8 +53,7 @@ test('listener errors propagate to the caller', () => {
   assert.throws(() => emitter.emit('foo'), (actual) => actual === error);
 });
 
-// These API requirements fail with the supplied implementation.
-test('off removes one matching registration', { todo: 'Supplied code calls nonexistent Array.getLastIndexOf' }, () => {
+test('off removes one matching registration', () => {
   const emitter = new EventEmitter();
   let calls = 0;
   const listener = () => calls++;
@@ -66,4 +65,33 @@ test('off removes one matching registration', { todo: 'Supplied code calls nonex
 
 test('emit returns false when no listeners are registered', { todo: 'Supplied emit returns true for an unknown event' }, () => {
   assert.equal(new EventEmitter().emit('missing'), false);
+});
+
+test('off removes the last duplicate without changing other listener order', () => {
+  const emitter = new EventEmitter();
+  const calls = [];
+  const repeated = () => calls.push('repeated');
+  const middle = () => calls.push('middle');
+  emitter.on('foo', repeated).on('foo', middle).on('foo', repeated);
+  emitter.off('foo', repeated);
+  emitter.emit('foo');
+  assert.deepEqual(calls, ['repeated', 'middle']);
+});
+
+test('off removes an empty event and leaves other events intact', () => {
+  const emitter = new EventEmitter();
+  const listener = () => {};
+  emitter.on('foo', listener).on('bar', listener);
+  assert.equal(emitter.off('foo', listener), emitter);
+  assert.equal(emitter.events.has('foo'), false);
+  assert.equal(emitter.events.has('bar'), true);
+});
+
+test('off with an unregistered listener leaves existing listeners intact', () => {
+  const emitter = new EventEmitter();
+  let calls = 0;
+  emitter.on('foo', () => calls++);
+  emitter.off('foo', () => {});
+  emitter.emit('foo');
+  assert.equal(calls, 1);
 });

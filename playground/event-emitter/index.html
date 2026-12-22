@@ -62,7 +62,7 @@
     </div>
     <section class="emitter-panel">
       <h2>Implementation notes</h2>
-      <p>The supplied class is preserved. Its <code>off()</code> calls <code>getLastIndexOf()</code>, which arrays do not provide. Removing a listener therefore throws. Its <code>emit()</code> also returns <code>true</code> for unknown events. Try the corresponding controls to see both behaviors.</p>
+      <p><code>off()</code> removes the last matching registration using <code>lastIndexOf()</code>. Add the logger twice, then remove it once to see the remaining registration. The current <code>emit()</code> returns <code>true</code> for unknown events.</p>
     </section>
     <footer class="footer">Utility Lab · EventEmitter · Runs in your browser</footer>
   </main>

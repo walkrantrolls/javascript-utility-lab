@@ -29,7 +29,7 @@ export default class EventEmitter {
   off(eventName, listener) {
     if (this.events.has(eventName)) {
       const listeners = this.events.get(eventName);
-      const listenerIndex = listeners.getLastIndexOf(listener);
+      const listenerIndex = listeners.lastIndexOf(listener);
 
       if (listenerIndex !== -1) {
         listeners.splice(listenerIndex, 1);
