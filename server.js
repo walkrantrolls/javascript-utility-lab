@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,6 +8,7 @@ const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   let relative = pathname === '/' ? 'playground/index.html' : decodeURIComponent(pathname).replace(/^\/+/, '');
+  if (relative.endsWith('/')) relative += 'index.html';
   const normalized = normalize(relative);
   const filePath = resolve(root, normalized);
   if (!filePath.startsWith(root)) {
@@ -15,6 +16,11 @@ const server = createServer(async (request, response) => {
     return;
   }
   try {
+    if ((await stat(filePath)).isDirectory()) {
+      const search = new URL(request.url, 'http://localhost').search;
+      response.writeHead(308, { Location: pathname + '/' + search }).end();
+      return;
+    }
     const content = await readFile(filePath);
     response.writeHead(200, { 'Content-Type': mime[extname(filePath)] ?? 'application/octet-stream' });
     response.end(content);
